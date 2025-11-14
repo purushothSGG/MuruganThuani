@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+  publish = "dist"           # Vite default
+  functions = "netlify/functions"
+
+[dev]
+  command = "npm run dev"
+  port = 8888

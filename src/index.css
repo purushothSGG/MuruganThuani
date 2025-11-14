@@ -1,0 +1,197 @@
+/* RESET & BASE -------------------------------------- */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* prevent clouds from widening page */
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #87d7f8; /* sky blue */
+}
+
+/* APP WRAPPER --------------------------------------- */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* HERO IMAGE ---------------------------------------- */
+.hero {
+  width: 100%;
+  height: 50vh;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 60vw;
+  max-width: 420px;
+  height: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 35px rgba(255, 200, 50, 0.6))
+    drop-shadow(0 0 60px rgba(255, 200, 50, 0.25));
+}
+
+/* CLOUDS -------------------------------------------- */
+.cloud {
+  position: absolute;
+  top: 40px;
+  left: -260px;
+  width: 220px;
+  height: 64px;
+  background: #fff;
+  border-radius: 50px;
+  filter: blur(3px);
+  opacity: 0.85;
+  z-index: 0;
+  animation: float 28s linear infinite;
+}
+
+.cloud:before,
+.cloud:after {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.cloud:before {
+  width: 130px;
+  height: 78px;
+  top: -34px;
+  left: 18px;
+}
+
+.cloud:after {
+  width: 110px;
+  height: 64px;
+  top: -12px;
+  left: 104px;
+}
+
+@keyframes float {
+  0% { transform: translateX(-260px); }
+  100% { transform: translateX(120vw); }
+}
+
+/* INPUT AREA ---------------------------------------- */
+.card {
+  width: 100%;
+  margin-top: -36px;
+  padding: 16px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 2;
+}
+
+.prompt-input {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(255,255,255,0.5);
+  font-size: 15px;
+}
+
+/* BUTTONS ------------------------------------------- */
+.btn {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+.btn.primary {
+  background: #ffd35c;
+  color: #000;
+}
+
+/* MODAL POPUP --------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal {
+  width: calc(100% - 40px);
+  max-width: 380px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  z-index: 10000;
+}
+
+.modal-title {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.modal-field {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #fff;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+/* override react-datepicker small style to match */
+.react-datepicker__triangle { display: none; }
+.react-datepicker { border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.react-datepicker__header { background: linear-gradient(90deg,#f7c948,#ffd77a); border: none; color: #111; }
+.react-datepicker__current-month { font-weight:700; }
+.react-datepicker__day--selected { background: #f7c948; color: #111; border-radius: 6px; }
+
+/* make modal look nicer (if not already) */
+.modal { background: linear-gradient(180deg,#f6f7f9,#eef1f4); border-radius:14px; padding:20px; }
+.btn.primary { background: linear-gradient(90deg,#f7c948,#ffd77a); color:#111; min-width:140px; }
+.btn.ghost { background: rgba(0,0,0,0.85); color:#fff; min-width:120px; }
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.btn.ghost {
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+}
+
+@media (max-width: 420px) {
+  .hero-img {
+    width: 85vw;
+    max-width: 320px;
+  }
+}
